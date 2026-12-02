@@ -353,7 +353,8 @@ resource "aws_codepipeline" "main" {
       input_artifacts = ["SourceOutput", "PlanOutput"]
 
       configuration = {
-        ProjectName = aws_codebuild_project.apply.name
+        ProjectName   = aws_codebuild_project.apply.name
+        PrimarySource = "SourceOutput"
       }
     }
   }
