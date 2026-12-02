@@ -11,3 +11,6 @@ tfplans/
 
 Connection_Test.sh
 !prod.tfvars
+
+latest_release_status.sh
+application_test.sh
