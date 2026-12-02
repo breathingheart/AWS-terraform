@@ -202,6 +202,27 @@ resource "aws_codebuild_project" "plan" {
 
   source {
     type = "CODEPIPELINE"
+    buildspec = yamlencode({
+      version = "0.2"
+      phases = {
+        install = {
+          commands = local.install_terraform
+        }
+        build = {
+          commands = [
+            "cd ${var.terraform_dir}",
+            "terraform init -input=false",
+            "terraform fmt -check -recursive",
+            "terraform validate",
+            "terraform plan -input=false -var-file=prod.tfvars -out=prod.tfplan",
+          ]
+        }
+      }
+      artifacts = {
+        files            = ["prod.tfplan"]
+        "base-directory" = var.terraform_dir
+      }
+    })
   }
 
   artifacts {
@@ -214,27 +235,6 @@ resource "aws_codebuild_project" "plan" {
     type         = "LINUX_CONTAINER"
   }
 
-  buildspec = yamlencode({
-    version = "0.2"
-    phases = {
-      install = {
-        commands = local.install_terraform
-      }
-      build = {
-        commands = [
-          "cd ${var.terraform_dir}",
-          "terraform init -input=false",
-          "terraform fmt -check -recursive",
-          "terraform validate",
-          "terraform plan -input=false -var-file=prod.tfvars -out=prod.tfplan",
-        ]
-      }
-    }
-    artifacts = {
-      files            = ["prod.tfplan"]
-      "base-directory" = var.terraform_dir
-    }
-  })
 }
 
 resource "aws_codebuild_project" "apply" {
@@ -244,6 +244,22 @@ resource "aws_codebuild_project" "apply" {
 
   source {
     type = "CODEPIPELINE"
+    buildspec = yamlencode({
+      version = "0.2"
+      phases = {
+        install = {
+          commands = local.install_terraform
+        }
+        build = {
+          commands = [
+            "cd ${var.terraform_dir}",
+            "cp \"$CODEBUILD_SRC_DIR_PlanOutput/prod.tfplan\" ./prod.tfplan",
+            "terraform init -input=false",
+            "terraform apply -input=false prod.tfplan",
+          ]
+        }
+      }
+    })
   }
 
   artifacts {
@@ -257,22 +273,6 @@ resource "aws_codebuild_project" "apply" {
   }
 
   # Applies only the plan file produced by the Plan stage, from the same execution
-  buildspec = yamlencode({
-    version = "0.2"
-    phases = {
-      install = {
-        commands = local.install_terraform
-      }
-      build = {
-        commands = [
-          "cd ${var.terraform_dir}",
-          "cp \"$CODEBUILD_SRC_DIR_PlanOutput/prod.tfplan\" ./prod.tfplan",
-          "terraform init -input=false",
-          "terraform apply -input=false prod.tfplan",
-        ]
-      }
-    }
-  })
 }
 
 # ---------- Pipeline ----------
