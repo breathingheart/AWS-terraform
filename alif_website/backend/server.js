@@ -71,12 +71,20 @@ app.use((err, req, res, next) => {
   res.status(500).json({ error: "Internal server error" });
 });
 
-async function start() {
-  await initDb();
-  app.listen(PORT, () => console.log(`API listening on port ${PORT}`));
+async function initializeDatabaseWithRetry() {
+  while (true) {
+    try {
+      await initDb();
+      console.log("Database initialized");
+      return;
+    } catch (err) {
+      console.error("Database initialization failed; retrying in 5 seconds:", err);
+      await new Promise((resolve) => setTimeout(resolve, 5000));
+    }
+  }
 }
 
-start().catch((err) => {
-  console.error("Failed to start:", err);
-  process.exit(1);
+app.listen(PORT, () => {
+  console.log(`API listening on port ${PORT}`);
+  void initializeDatabaseWithRetry();
 });
