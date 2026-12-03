@@ -1,6 +1,5 @@
 variable "alert_email" {
-  type    = string
-  default = "breathingheart01@gmail.com"
+  type = string
 }
 
 # Existing log group, unchanged
@@ -26,7 +25,7 @@ resource "aws_cloudwatch_metric_alarm" "high_cpu" {
   for_each = toset(module.backend.instance_ids)
 
   alarm_name          = "High CPU on alif-prod-api nodes - ${each.value}"
-  alarm_description   = "The alif-prod-api nodes are running on high ulitization"
+  alarm_description   = "The alif-prod-api nodes are running on high utilization"
   namespace           = "AWS/EC2"
   metric_name         = "CPUUtilization"
   dimensions          = { InstanceId = each.value }
