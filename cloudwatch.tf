@@ -1,5 +1,6 @@
 variable "alert_email" {
-  type = string
+  type    = string
+  default = "breathingheart01@gmail.com"
 }
 
 # Existing log group, unchanged
