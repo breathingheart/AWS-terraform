@@ -25,7 +25,7 @@ github_repo = "breathingheart/alif"
 
 # Broad access for now so the first pipeline runs succeed. Narrow this to a
 # custom policy for the resources above before relying on it long term.
-pipeline_policy_arn = "arn:aws:iam::aws:policy/AdministratorAccess"
+pipeline_policy_arn = "arn:aws:iam::292743064473:policy/alif-prod-pipeline-deploy"
 
 pipeline_source_repository = "breathingheart/AWS-terraform"
 pipeline_source_branch     = "main"
