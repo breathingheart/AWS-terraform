@@ -7,7 +7,7 @@ eks_cluster_name = "alif-prod-eks"
 kubevpc_cidr     = "10.1.0.0/20"
 
 eks_kubernetes_version  = "1.37"
-eks_public_access_cidrs = ["106.192.216.220/32"]
+eks_public_access_cidrs = ["150.129.159.223/32"]
 
 vpc_cidr             = "10.0.0.0/24"
 availability_zones   = ["ap-southeast-2a", "ap-southeast-2b"]
