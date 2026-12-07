@@ -81,15 +81,6 @@ module "frontend" {
   price_class  = var.price_class
 }
 
-module "iam_oidc" {
-  source = "./modules/iam-oidc"
-
-  project             = var.project
-  environment         = var.environment
-  github_repo         = var.github_repo
-  pipeline_policy_arn = var.pipeline_policy_arn
-}
-
 module "codepipeline" {
   source = "./modules/codepipeline"
 

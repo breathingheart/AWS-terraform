@@ -22,10 +22,6 @@ output "db_secret_name" {
   value = module.database.secret_name
 }
 
-output "pipeline_role_arn" {
-  value = module.iam_oidc.role_arn
-}
-
 output "codestar_connection_arn" {
   value = module.codepipeline.connection_arn
 }
