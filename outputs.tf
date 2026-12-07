@@ -37,3 +37,11 @@ output "kubevpc_private_subnet_ids" {
 output "kubevpc_public_subnet_ids" {
   value = module.kubevpc.public_subnet_ids
 }
+
+output "eks_cluster_name" {
+  value = module.eks.cluster_name
+}
+
+output "eks_endpoint" {
+  value = module.eks.cluster_endpoint
+}
