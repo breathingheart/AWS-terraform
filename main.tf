@@ -57,6 +57,7 @@ module "eks" {
   private_subnet_ids  = module.kubevpc.private_subnet_ids
   public_subnet_ids   = module.kubevpc.public_subnet_ids
   public_access_cidrs = var.eks_public_access_cidrs
+  node_count          = var.eks_node_count
 }
 
 module "database" {

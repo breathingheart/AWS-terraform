@@ -98,8 +98,8 @@ resource "aws_eks_node_group" "processor" {
 
   scaling_config {
     desired_size = var.node_count
-    min_size     = var.node_count
-    max_size     = var.node_count
+    min_size     = var.node_min_size
+    max_size     = var.node_max_size
   }
 
   update_config {
