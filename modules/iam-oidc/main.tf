@@ -51,7 +51,3 @@ resource "aws_iam_role" "pipeline" {
   assume_role_policy = data.aws_iam_policy_document.pipeline_trust.json
 }
 
-resource "aws_iam_role_policy_attachment" "pipeline" {
-  role       = aws_iam_role.pipeline.name
-  policy_arn = var.pipeline_policy_arn
-}
