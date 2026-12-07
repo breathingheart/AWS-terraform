@@ -41,6 +41,14 @@ module "networking" {
   private_subnet_cidrs = var.private_subnet_cidrs
 }
 
+module "kubevpc" {
+  source = "./modules/kubevpc"
+
+  name         = "${var.project}-${var.environment}-kubevpc"
+  cluster_name = var.eks_cluster_name
+  vpc_cidr     = var.kubevpc_cidr
+}
+
 module "database" {
   source = "./modules/database"
 
