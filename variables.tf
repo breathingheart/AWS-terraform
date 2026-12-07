@@ -18,6 +18,14 @@ variable "eks_cluster_name" {
   type = string
 }
 
+variable "eks_kubernetes_version" {
+  type = string
+}
+
+variable "eks_public_access_cidrs" {
+  type = list(string)
+}
+
 variable "kubevpc_cidr" {
   type    = string
   default = "10.1.0.0/20"

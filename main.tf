@@ -49,6 +49,16 @@ module "kubevpc" {
   vpc_cidr     = var.kubevpc_cidr
 }
 
+module "eks" {
+  source = "./modules/eks"
+
+  cluster_name        = var.eks_cluster_name
+  kubernetes_version  = var.eks_kubernetes_version
+  private_subnet_ids  = module.kubevpc.private_subnet_ids
+  public_subnet_ids   = module.kubevpc.public_subnet_ids
+  public_access_cidrs = var.eks_public_access_cidrs
+}
+
 module "database" {
   source = "./modules/database"
 
