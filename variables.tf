@@ -14,6 +14,15 @@ variable "environment" {
   type = string
 }
 
+variable "eks_cluster_name" {
+  type = string
+}
+
+variable "kubevpc_cidr" {
+  type    = string
+  default = "10.1.0.0/20"
+}
+
 variable "vpc_cidr" {
   type = string
 }

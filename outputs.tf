@@ -25,3 +25,15 @@ output "db_secret_name" {
 output "codestar_connection_arn" {
   value = module.codepipeline.connection_arn
 }
+
+output "kubevpc_vpc_id" {
+  value = module.kubevpc.vpc_id
+}
+
+output "kubevpc_private_subnet_ids" {
+  value = module.kubevpc.private_subnet_ids
+}
+
+output "kubevpc_public_subnet_ids" {
+  value = module.kubevpc.public_subnet_ids
+}
