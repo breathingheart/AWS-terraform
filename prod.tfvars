@@ -8,6 +8,7 @@ kubevpc_cidr     = "10.1.0.0/20"
 
 eks_kubernetes_version  = "1.37"
 eks_public_access_cidrs = ["150.129.159.223/32"]
+eks_node_count          = 0
 
 vpc_cidr             = "10.0.0.0/24"
 availability_zones   = ["ap-southeast-2a", "ap-southeast-2b"]

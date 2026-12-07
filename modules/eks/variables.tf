@@ -43,9 +43,19 @@ variable "node_instance_type" {
 }
 
 variable "node_count" {
-  description = "Fixed size of the node pool. Min and max are set to this value."
+  description = "Desired size of the node pool."
   type        = number
   default     = 2
+}
+
+variable "node_min_size" {
+  type    = number
+  default = 0
+}
+
+variable "node_max_size" {
+  type    = number
+  default = 2
 }
 
 variable "addons" {

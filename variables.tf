@@ -26,6 +26,12 @@ variable "eks_public_access_cidrs" {
   type = list(string)
 }
 
+variable "eks_node_count" {
+  description = "Fixed number of EKS worker nodes"
+  type        = number
+  default     = 2
+}
+
 variable "kubevpc_cidr" {
   type    = string
   default = "10.1.0.0/20"
