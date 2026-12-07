@@ -180,6 +180,12 @@ data "aws_iam_policy_document" "codebuild" {
       "${aws_s3_bucket.artifacts.arn}/*",
     ]
   }
+
+  statement {
+    sid       = "InspectGitHubConnectionTags"
+    actions   = ["codeconnections:ListTagsForResource"]
+    resources = [aws_codestarconnections_connection.github.arn]
+  }
 }
 
 resource "aws_iam_role_policy" "codebuild" {
